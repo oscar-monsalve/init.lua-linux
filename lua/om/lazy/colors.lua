@@ -62,6 +62,10 @@ return {
                 style = "storm", -- The theme comes in three styles, `storm`, `moon`, a darker variant `night` and `day`
                 transparent = true, -- Enable this to disable setting the background color
                 terminal_colors = true, -- Configure the colors used when opening a `:terminal` in Neovim
+                on_highlights = function(hl)
+                    -- Keep unused variables and parameters dim but readable.
+                    hl.DiagnosticUnnecessary = { fg = "#8993b6" }
+                end,
                 styles = {
                     -- Style to be applied to different syntax groups
                     -- Value is any valid attr-list value for `:help nvim_set_hl`
