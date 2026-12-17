@@ -7,6 +7,12 @@ local function apply_shared_highlights()
     vim.api.nvim_set_hl(0, "Visual", { bg = "#908caa", fg = "#191724" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#1f1d2e", fg = "#e0def4" })
     vim.api.nvim_set_hl(0, "FloatBorder", { bg = "#1f1d2e", fg = "#6e6a86" })
+
+    -- Use Rose Pine's severity colors only in diagnostic floats.
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingError", { fg = "#eb6f92" })
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingWarn", { fg = "#f6c177" })
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo", { fg = "#9ccfd8" })
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingHint", { fg = "#c4a7e7" })
 end
 
 return {
