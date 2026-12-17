@@ -100,18 +100,6 @@ autocmd({"BufWritePre"}, {
     command = [[%s/\s\+$//e]],
 })
 
--- Change the colorscheme based on file extension.
--- autocmd('BufEnter', {
---     group = omGroup,
---     callback = function()
---         if vim.bo.filetype == "zig" then
---             pcall(vim.cmd.colorscheme, "tokyonight-night")
---         else
---             pcall(vim.cmd.colorscheme, "rose-pine-moon")
---         end
---     end
--- })
-
 autocmd('LspAttach', {
     group = omGroup,
     callback = function(e)

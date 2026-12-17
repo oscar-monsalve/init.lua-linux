@@ -1,23 +1,12 @@
 function Colors(color)
-    color = color or "rose-pine"
-	-- color = color or "rose-pine-moon"
-	-- color = color or "tokyonight"
-    -- color = color or "gruvbox"
-    -- color = color or "brightburn"
+    vim.cmd.colorscheme(color or "rose-pine")
+end
 
-    vim.cmd.colorscheme(color)
-
-    -- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+local function apply_shared_highlights()
+    vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#403d52" })
+    vim.api.nvim_set_hl(0, "Visual", { bg = "#908caa", fg = "#191724" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#1f1d2e", fg = "#e0def4" })
     vim.api.nvim_set_hl(0, "FloatBorder", { bg = "#1f1d2e", fg = "#6e6a86" })
-    vim.api.nvim_set_hl(0, 'Visual', { bg = '#908caa', fg = '#191724' })
-
-    -- Column color
-    vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#403d52"})
-
-    -- bg = "black" for pure black background
-	-- vim.api.nvim_set_hl(0, "Normal", { bg = "black" })
-	-- vim.api.nvim_set_hl(0, "NormalFloat", { bg = "black" })
 end
 
 return {
@@ -91,8 +80,30 @@ return {
                 }
             })
 
-            vim.cmd("colorscheme rose-pine")
+            local group = vim.api.nvim_create_augroup("OmColorscheme", { clear = true })
+
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                group = group,
+                pattern = { "rose-pine", "tokyonight*" },
+                callback = apply_shared_highlights,
+            })
             Colors()
+
+            vim.api.nvim_create_autocmd("BufEnter", {
+                group = group,
+                nested = true, -- Let ColorScheme hooks restore plugin highlights.
+                callback = function(args)
+                    -- Floating windows (e.g. LSP hover) inherit the current theme.
+                    if vim.api.nvim_win_get_config(0).relative ~= "" then
+                        return
+                    end
+
+                    local scheme = args.file:match("%.zig$") and "tokyonight" or "rose-pine"
+                    if not vim.startswith(vim.g.colors_name or "", scheme) then
+                        Colors(scheme)
+                    end
+                end,
+            })
         end
     },
 
